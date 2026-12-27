@@ -70,7 +70,7 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
                 {(pub.shown[p.uid] ?? [null, null]).map((c, i) => <Card key={i} card={c} size={crowded ? 'xxs' : 'xs'} index={i} highlight={c !== null && winning.includes(c)} />)}
               </div>
             )}
-            {p.bet > 0 && <span className="text-xs font-extrabold text-mai">Cược {p.bet}</span>}
+            {p.bet > 0 && <span className="text-xs font-extrabold text-mai">Bet {p.bet}</span>}
           </>
         ),
       }))}
@@ -78,7 +78,7 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
       total={pub.total}
       center={
         <>
-          <p className="font-display text-lg text-mai">Hũ {pub.pot}</p>
+          <p className="font-display text-lg text-mai">Pot {pub.pot}</p>
           <div className="flex gap-1.5" aria-label="Bài chung">
             {Array.from({ length: 5 }, (_, i) => pub.board[i] === undefined
               ? <span key={`e${i}`} className="h-[60px] w-[42px] rounded-lg border-2 border-dashed border-cream/25 sm:h-[80px] sm:w-[56px]" />
@@ -87,12 +87,12 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
           {pub.phase === 'result' ? (
             <ResultPanel
               title={pub.winners.map((w) => `${nameOf(w.uid)} thắng ${w.amount}${w.hand ? ` với ${w.hand}` : ''}`).join(', ')}
-              rows={pub.seats.filter((p) => !p.out || p.uid === me).sort((a, b) => b.gained - a.gained).map((p) => ({ ...p, total: p.chips, note: p.folded ? 'Bỏ bài' : pub.shown[p.uid] ? describeRank(bestOf([...pub.shown[p.uid], ...pub.board]).rank) : '' }))}
+              rows={pub.seats.filter((p) => !p.out || p.uid === me).sort((a, b) => b.gained - a.gained).map((p) => ({ ...p, total: p.chips, note: p.folded ? 'Fold' : pub.shown[p.uid] ? describeRank(bestOf([...pub.shown[p.uid], ...pub.board]).rank) : '' }))}
               isHost={isHost}
               canNext={Object.entries(players).filter(([u, p]) => p.online && (pub.seats.find((x) => x.uid === u)?.chips ?? 1) > 0).length >= 2}
               onNext={() => send({ type: 'next' })}
             />
-          ) : <p className="text-sm text-cream/80">{STREETS[pub.street]}{pub.phase === 'runout' ? ': tất tay, lật bài!' : ''}, blind {pub.blind / 2}/{pub.blind}</p>}
+          ) : <p className="text-sm text-cream/80">{STREETS[pub.street]}{pub.phase === 'runout' ? ': all in, lật bài!' : ''}, blind {pub.blind / 2}/{pub.blind}</p>}
         </>
       }
     >
@@ -108,16 +108,16 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
           {pub.phase === 'betting' && (
             <div className="w-full max-w-md space-y-2 sm:w-auto sm:flex-1">
               <div className="flex gap-2">
-                <Button tone="danger" className="flex-1" disabled={!myTurn} onClick={() => send({ type: 'fold' })}>Bỏ bài</Button>
-                <Button tone="jade" className="flex-1" disabled={!myTurn} onClick={() => send({ type: 'call' })}>{toCall > 0 ? `Theo ${toCall}` : 'Xem'}</Button>
-                <Button tone="mai" className="flex-1" disabled={!myTurn || !canRaise} onClick={() => send({ type: 'raise', to: raiseTo })}>{raiseTo === max ? 'Tất tay' : 'Tố'} {canRaise ? raiseTo : ''}</Button>
+                <Button tone="danger" className="flex-1" disabled={!myTurn} onClick={() => send({ type: 'fold' })}>Fold</Button>
+                <Button tone="jade" className="flex-1" disabled={!myTurn} onClick={() => send({ type: 'call' })}>{toCall > 0 ? (toCall === mine.chips ? `All in ${toCall}` : `Call ${toCall}`) : 'Check'}</Button>
+                <Button tone="mai" className="flex-1" disabled={!myTurn || !canRaise} onClick={() => send({ type: 'raise', to: raiseTo })}>{raiseTo === max ? 'All in' : pub.currentBet > 0 ? 'Raise' : 'Bet'} {canRaise ? raiseTo : ''}</Button>
               </div>
               {myTurn && canRaise && min < max && (
                 <div className="flex items-center gap-2">
-                  <input type="range" aria-label="Mức tố" min={min} max={max} step={Math.max(1, pub.blind / 2)} value={raiseTo} onChange={(e) => setRaise(Number(e.target.value))} className="h-10 min-w-0 flex-1 accent-mai" />
-                  <Button size="sm" tone="quiet" onClick={() => setRaise(pots(0.5))}>½ hũ</Button>
-                  <Button size="sm" tone="quiet" onClick={() => setRaise(pots(1))}>Hũ</Button>
-                  <Button size="sm" tone="quiet" onClick={() => setRaise(max)}>Hết</Button>
+                  <input type="range" aria-label="Mức raise" min={min} max={max} step={Math.max(1, pub.blind / 2)} value={raiseTo} onChange={(e) => setRaise(Number(e.target.value))} className="h-10 min-w-0 flex-1 accent-mai" />
+                  <Button size="sm" tone="quiet" onClick={() => setRaise(pots(0.5))}>½ pot</Button>
+                  <Button size="sm" tone="quiet" onClick={() => setRaise(pots(1))}>Pot</Button>
+                  <Button size="sm" tone="quiet" onClick={() => setRaise(max)}>Max</Button>
                 </div>
               )}
             </div>

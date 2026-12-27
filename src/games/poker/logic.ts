@@ -206,21 +206,22 @@ function doAction(s: State, uid: string, a: Action, ctx: Ctx) {
   p.acted = true
   if (a.type === 'fold') {
     p.folded = true
-    p.last = 'Bỏ bài'
+    p.last = 'Fold'
   } else if (a.type === 'call') {
     const need = s.currentBet - p.bet
     put(p, need)
-    p.last = p.allIn ? 'Tất tay' : need > 0 ? 'Theo' : 'Xem'
+    p.last = p.allIn ? 'All in' : need > 0 ? 'Call' : 'Check'
   } else if (a.type === 'raise') {
     const max = p.bet + p.chips
     const to = Math.floor(a.to)
-    rule(Number.isFinite(to) && to > s.currentBet && to <= max, 'Mức tố không hợp lệ')
-    rule(to >= s.currentBet + s.minRaise || to === max, `Phải tố ít nhất ${s.currentBet + s.minRaise}`)
+    rule(Number.isFinite(to) && to > s.currentBet && to <= max, 'Mức raise không hợp lệ')
+    rule(to >= s.currentBet + s.minRaise || to === max, `Phải raise ít nhất ${s.currentBet + s.minRaise}`)
     const step = to - s.currentBet
+    const verb = s.currentBet > 0 ? 'Raise' : 'Bet'
     if (step >= s.minRaise) s.minRaise = step
     s.currentBet = to
     put(p, to - p.bet)
-    p.last = p.allIn ? `Tất tay ${to}` : `Tố ${to}`
+    p.last = p.allIn ? `All in ${to}` : `${verb} ${to}`
     // Mọi người phải phản hồi mức cược mới
     for (const q of s.seats) if (q !== p) q.acted = false
   }

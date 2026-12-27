@@ -76,9 +76,9 @@ export const GAMES: GameDef[] = [
     ],
     rules: [
       'Mỗi người 2 lá tẩy, 5 lá chung lật dần qua Flop, Turn, River. Ghép 5 lá mạnh nhất trong 7 lá.',
-      'Bốn vòng cược: bỏ bài, theo (hoặc xem) hay tố. Mức tố tối thiểu bằng lần tố trước.',
-      'Tất tay khi thiếu chip vẫn được tranh phần hũ tương ứng, phần dư vào hũ phụ.',
-      'Hết giờ: tự xem nếu không phải theo, ngược lại là bỏ bài.',
+      'Bốn vòng cược: Fold (bỏ bài), Check (xem), Call (theo), Bet hoặc Raise (cược, tố thêm). Mức raise tối thiểu bằng lần raise trước.',
+      'All in khi thiếu chip vẫn được tranh phần pot tương ứng, phần dư vào side pot.',
+      'Hết giờ: tự Check nếu không phải Call, ngược lại là Fold.',
       'Chip là chip ảo. Hết chip có thể nhận lại để chơi tiếp.',
     ],
   },
