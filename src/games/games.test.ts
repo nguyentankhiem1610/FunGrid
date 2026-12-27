@@ -4,7 +4,7 @@ import { makeCtx, people, playRandomly } from '../core/testing'
 import { beats, detect, instantWin } from './tienlen/combos'
 import { logic as tienlen, startRound } from './tienlen/logic'
 import { compareToDealer, valueOf } from './xidach/hand'
-import { logic as xidach } from './xidach/logic'
+import { dealCards, logic as xidach } from './xidach/logic'
 import { logic as poker, begin, splitPots, type Seat } from './poker/logic'
 import { logic as maubinh } from './maubinh/logic'
 import { autoArrange, duel, isFoul, specialOf, toRows } from './maubinh/scoring'
@@ -118,6 +118,47 @@ describe('Xì Dách', () => {
       expect(s.seats.reduce((a, p) => a + p.chips, 0)).toBe(1000 * n)
       expect(s.seats.every((p) => p.uid === s.dealer || p.settled)).toBe(true)
     }
+  })
+  it('quắc không tự kết thúc lượt và người khác không biết', () => {
+    const ctx = makeCtx(people(3), 4)
+    const s = xidach.init(people(3), {}, ctx)
+    s.seats.forEach((p) => (p.bet = p.uid === s.dealer ? 0 : 10))
+    // u0 cái: 10 7; u1: K 6 rồi rút Q (quắc); u2: 9 9. deal() lấy từ cuối bộ bài
+    dealCards(s, ctx, c('3s 4s Qh 9h 6s 7s 9d Kd 10s'))
+    expect(s.turn).toBe('u1')
+    xidach.act(s, 'u1', { type: 'draw' }, ctx)
+    expect(valueOf(s.hands.u1).kind).toBe('bust')
+    expect([s.turn, s.deadline - ctx.now]).toEqual(['u1', 30_000])
+    expect(xidach.publicView(s).shown).toEqual({})
+    expect(() => xidach.act(s, 'u1', { type: 'draw' }, ctx)).toThrow()
+    ctx.now += 29_000
+    expect(xidach.tick(s, ctx)).toBe(false)
+    xidach.act(s, 'u1', { type: 'stand' }, ctx)
+    expect(JSON.stringify(xidach.publicView(s))).not.toContain('Quắc')
+    xidach.act(s, 'u2', { type: 'stand' }, ctx)
+    // Nhà cái xét u2 trước u1
+    xidach.act(s, 'u0', { type: 'check', uid: 'u2' }, ctx)
+    expect(s.seats.map((p) => p.settled)).toEqual([false, false, true])
+    xidach.act(s, 'u0', { type: 'check', uid: 'u1' }, ctx)
+    expect(s.phase).toBe('result')
+  })
+  it('cái giữ nguyên, chỉ đổi khi được trao hoặc rời phòng', () => {
+    const ctx = makeCtx(people(3), 4)
+    const s = xidach.init(people(3), {}, ctx)
+    const next = () => { s.phase = 'result'; xidach.act(s, 'u0', { type: 'next' }, ctx); return s.dealer }
+    expect([s.dealer, next()]).toEqual(['u0', 'u0'])
+    expect(() => xidach.act(s, 'u1', { type: 'passDealer', uid: 'u1' }, ctx)).toThrow()
+    s.phase = 'result'
+    xidach.act(s, 'u0', { type: 'passDealer', uid: 'u2' }, ctx)
+    expect([s.dealer, next(), next()]).toEqual(['u0', 'u2', 'u2'])
+    xidach.act(s, 'u0', { type: 'bet', amount: 10 }, ctx)
+    xidach.act(s, 'u2', { type: 'passDealer', uid: 'u0' }, ctx)
+    expect([s.dealer, s.seats[0].bet, s.phase]).toEqual(['u0', 0, 'betting'])
+    ctx.roomPlayers = people(3).slice(1)
+    ctx.hostUid = 'u1'
+    s.phase = 'result'
+    xidach.act(s, 'u1', { type: 'next' }, ctx)
+    expect(s.dealer).toBe('u1')
   })
   it('không lộ bài úp và bộ bài', () => {
     const ctx = makeCtx(people(3), 4)

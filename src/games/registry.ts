@@ -51,8 +51,9 @@ export const GAMES: GameDef[] = [
       'Át tính 1, 10 hoặc 11 khi có tối đa 3 lá; từ 4 lá trở lên tính 1.',
       'Xì bàng (2 át) ăn 3 lần, xì dách (át và lá 10) và ngũ linh (5 lá không quá 21) ăn 2 lần.',
       'Nhà con cần 16 điểm mới được dằn, nhà cái cần 15 điểm mới được xét bài.',
-      'Nhà cái có thể xét từng người, rút thêm rồi xét tiếp. Cả hai cùng quắc thì hòa.',
-      'Mỗi ván xoay cái một lần. Chip chỉ để tính điểm vui, có thể âm.',
+      'Mỗi lượt có 30 giây. Dù quắc hay đủ 5 lá, lượt chỉ hết khi bấm Kết thúc lượt hoặc hết giờ, nên không ai biết bạn có quắc hay không cho tới khi xét bài.',
+      'Nhà cái muốn xét ai trước cũng được, rút thêm rồi xét tiếp. Cả hai cùng quắc thì hòa.',
+      'Nhà cái giữ nguyên qua các ván. Nhà cái hoặc chủ phòng bấm Chuyển cái để trao cho người khác. Chip chỉ để tính điểm vui, có thể âm.',
     ],
   },
   {
