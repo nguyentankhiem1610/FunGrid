@@ -1,7 +1,8 @@
-import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { SUIT_NAMES, SUIT_SYMBOLS, isRed, rankLabel, rankOf, suitOf, type Card as CardId } from '../core/cardEngine'
 
-const WIDTHS = { xs: 30, sm: 42, md: 56, lg: 70 }
+const WIDTHS = { xxs: 21, xs: 30, sm: 42, md: 56, lg: 70 }
 export type CardSize = keyof typeof WIDTHS
 
 interface Props {
@@ -34,7 +35,13 @@ export function Card({ card, size = 'md', selected, dim, highlight, onClick, ind
           faceUp && isRed(card) ? 'text-[#d42a17]' : 'text-[#14262a]'
         }`}
       >
-        {faceUp && (
+        {faceUp && size === 'xxs' && (
+          <span className="flex h-full flex-col items-center justify-center tracking-tighter" style={{ fontSize: w * 0.62 }}>
+            {rankLabel(rankOf(card))}
+            <span style={{ fontSize: w * 0.52 }}>{SUIT_SYMBOLS[suitOf(card)]}</span>
+          </span>
+        )}
+        {faceUp && size !== 'xxs' && (
           <>
             <span className="flex flex-col items-start" style={{ fontSize: w * 0.36 }}>
               <span className="tracking-tighter">{rankLabel(rankOf(card))}</span>
@@ -66,6 +73,30 @@ export function Card({ card, size = 'md', selected, dim, highlight, onClick, ind
     <motion.button type="button" {...shared} aria-pressed={selected} onClick={onClick}>{face}</motion.button>
   ) : (
     <motion.span role="img" {...shared}>{face}</motion.span>
+  )
+}
+
+/** Bài úp xếp thành vòng tròn quanh avatar, mỗi lá còn lại là một lá úp. */
+export function CardRing({ count, children }: { count: number; children: ReactNode }) {
+  return (
+    <div className="relative grid size-24 place-items-center" role="img" aria-label={`Còn ${count} lá`}>
+      <AnimatePresence>
+        {Array.from({ length: count }, (_, i) => (
+          <motion.span
+            key={i}
+            aria-hidden
+            className="absolute top-1/2 left-1/2 -mt-[11px] -ml-[8px] h-[22px] w-[16px] rounded-[3px] border-2 border-cream bg-chili shadow-[0_1px_2px_rgb(0_0_0/0.5)]"
+            initial={{ opacity: 0, rotate: (360 * i) / count, y: 0 }}
+            animate={{ opacity: 1, rotate: (360 * i) / count, y: -37 }}
+            exit={{ opacity: 0, scale: 0.4 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+            // Xoay trước rồi mới đẩy ra xa tâm
+            transformTemplate={({ rotate, y, scale }) => `rotate(${rotate}) translateY(${y}) scale(${scale ?? 1})`}
+          />
+        ))}
+      </AnimatePresence>
+      {children}
+    </div>
   )
 }
 

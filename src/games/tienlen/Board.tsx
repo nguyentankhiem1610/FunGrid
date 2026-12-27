@@ -50,7 +50,8 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
     online: players[p.uid]?.online ?? false,
     active: pub.phase === 'playing' && pub.turn === p.uid,
     dim: pub.passed.includes(p.uid),
-    detail: `${pub.counts[p.uid]} lá, ${p.score} điểm`,
+    detail: `${p.score} điểm`,
+    cardBacks: pub.phase === 'playing' ? pub.counts[p.uid] : undefined,
     badge: pub.finished.includes(p.uid)
       ? pub.instant ? 'Tới trắng' : PLACES[pub.finished.length === pub.seats.length && pub.finished.at(-1) === p.uid ? 3 : pub.finished.indexOf(p.uid)]
       : pub.passed.includes(p.uid) ? 'Bỏ lượt' : undefined,
@@ -103,7 +104,7 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
         <div className="flex flex-col gap-2">
           <Hand cards={hand} selected={picked} onToggle={(c) => setSelected((s) => (s.includes(c) ? s.filter((x) => x !== c) : sortTienLen([...s, c])))} />
           <div className="flex items-center gap-2">
-            <SeatView seat={{ ...seat(mine), detail: `${mine.score} điểm` }} deadline={pub.deadline} total={pub.turnTime} me />
+            <SeatView seat={{ ...seat(mine), cardBacks: undefined }} deadline={pub.deadline} total={pub.turnTime} me />
             <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
               <p role="status" className="min-h-5 text-center text-sm text-mai">{problem || (myTurn ? 'Tới lượt bạn' : '')}</p>
               <div className="flex w-full max-w-md gap-1.5 sm:gap-2 [&>button]:px-1.5">

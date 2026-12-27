@@ -46,12 +46,14 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
     if (pub.phase === 'result' && mine?.gained) (mine.gained > 0 ? sfx.win : sfx.lose)()
   }, [pub.phase])
 
+  const crowded = pub.seats.length > 8
+
   const seat = (p: Pub['seats'][number]) => ({
     ...p,
     online: players[p.uid]?.online ?? false,
     active: pub.phase === 'betting' && pub.turn === p.uid,
     dim: p.folded || p.out,
-    detail: `${p.chips} chip${p.uid === pub.dealer ? ', dealer' : ''}`,
+    detail: crowded ? `${p.chips}${p.uid === pub.dealer ? ' (D)' : ''}` : `${p.chips} chip${p.uid === pub.dealer ? ', dealer' : ''}`,
     badge: p.out ? 'Hết chip' : p.last || undefined,
   })
   const pots = (f: number) => Math.round(pub.currentBet + f * (pub.pot + toCall))
@@ -65,7 +67,7 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
           <>
             {!p.out && !p.folded && (
               <div className="mt-1 flex gap-0.5">
-                {(pub.shown[p.uid] ?? [null, null]).map((c, i) => <Card key={i} card={c} size="xs" index={i} highlight={c !== null && winning.includes(c)} />)}
+                {(pub.shown[p.uid] ?? [null, null]).map((c, i) => <Card key={i} card={c} size={crowded ? 'xxs' : 'xs'} index={i} highlight={c !== null && winning.includes(c)} />)}
               </div>
             )}
             {p.bet > 0 && <span className="text-xs font-extrabold text-mai">Cược {p.bet}</span>}
@@ -85,7 +87,7 @@ export default function Board({ pub, priv, me, isHost, players, send }: GameView
           {pub.phase === 'result' ? (
             <ResultPanel
               title={pub.winners.map((w) => `${nameOf(w.uid)} thắng ${w.amount}${w.hand ? ` với ${w.hand}` : ''}`).join(', ')}
-              rows={pub.seats.filter((p) => !p.out || p.uid === me).map((p) => ({ ...p, total: p.chips, note: p.folded ? 'Bỏ bài' : pub.shown[p.uid] ? describeRank(bestOf([...pub.shown[p.uid], ...pub.board]).rank) : '' }))}
+              rows={pub.seats.filter((p) => !p.out || p.uid === me).sort((a, b) => b.gained - a.gained).map((p) => ({ ...p, total: p.chips, note: p.folded ? 'Bỏ bài' : pub.shown[p.uid] ? describeRank(bestOf([...pub.shown[p.uid], ...pub.board]).rank) : '' }))}
               isHost={isHost}
               canNext={Object.entries(players).filter(([u, p]) => p.online && (pub.seats.find((x) => x.uid === u)?.chips ?? 1) > 0).length >= 2}
               onNext={() => send({ type: 'next' })}

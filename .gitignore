@@ -7,3 +7,7 @@ dist
 .firebase
 .firebaserc
 .vercel
+
+.env*
+!.env.example
+!.env.emulator

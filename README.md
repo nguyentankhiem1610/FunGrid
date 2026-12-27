@@ -33,7 +33,8 @@ Mở http://localhost:5173 trong nhiều tab, mỗi tab là một người chơi
 1. Đẩy mã nguồn lên GitHub, vào Vercel chọn **Import Project**.
 2. Trong **Environment Variables**, thêm đủ các biến `VITE_FIREBASE_*` giống file `.env`.
 3. Deploy. `vercel.json` đã cấu hình để link mời `/room/<mã>` mở được trực tiếp.
-4. Trong Firebase **Authentication > Settings > Authorized domains**, thêm tên miền Vercel.
+
+Bản đang chạy: https://fungrid.vercel.app. Mỗi lần push lên nhánh `main`, Vercel tự deploy bản mới.
 
 ## Cách hoạt động
 

@@ -153,7 +153,7 @@ describe('Poker', () => {
   })
   it('chơi ngẫu nhiên nhiều ván: tổng chip không đổi, không ai âm', () => {
     for (const seed of seeds) {
-      const n = 2 + (seed % 7)
+      const n = 2 + (seed % 14)
       let hands = 0
       playRandomly(poker, n, { chips: 500, blind: 20 }, seed, (st, uid, rng) => {
         const p = st.seats.find((x) => x.uid === uid)!

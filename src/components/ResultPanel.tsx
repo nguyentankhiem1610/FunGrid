@@ -21,6 +21,7 @@ export function ResultPanel({
       className="mx-auto w-full max-w-lg rounded-3xl bg-ink/90 p-4 sm:p-5"
     >
       <h2 className="mb-3 text-center font-display text-lg text-mai sm:text-xl">{title}</h2>
+      <div className="scroll-thin max-h-60 overflow-y-auto pr-1">
       <table className="w-full text-sm sm:text-base">
         <tbody>
           {rows.map((r) => (
@@ -33,6 +34,7 @@ export function ResultPanel({
           ))}
         </tbody>
       </table>
+      </div>
       <div className="mt-4 text-center">
         {isHost ? <Button onClick={onNext} disabled={!canNext}>{nextLabel}</Button> : <p className="text-sm text-mist">Chờ chủ phòng chia ván mới</p>}
       </div>

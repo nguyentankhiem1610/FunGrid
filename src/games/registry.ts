@@ -68,7 +68,7 @@ export const GAMES: GameDef[] = [
     ],
   },
   {
-    id: 'poker', name: "Poker Texas Hold'em", tagline: 'Mặt lạnh, tay run', minPlayers: 2, maxPlayers: 8, color: 'var(--color-jade)', icon: Club,
+    id: 'poker', name: "Poker Texas Hold'em", tagline: 'Mặt lạnh, tay run', minPlayers: 2, maxPlayers: 15, color: 'var(--color-jade)', icon: Club,
     logic: poker, Board: lazy(() => import('./poker/Board')),
     settings: [
       { key: 'chips', label: 'Chip ban đầu', options: [500, 1000, 2000, 5000].map((value) => ({ value, label: String(value) })), default: 1000 },
