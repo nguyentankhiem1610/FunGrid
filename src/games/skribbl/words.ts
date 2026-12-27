@@ -1,0 +1,15 @@
+const RAW = `
+con mèo|con chó|con voi|con gà trống|con vịt|con trâu|con bò sữa|con lợn|con khỉ|con hổ|con rắn|con rồng|con cá sấu|con cua|con tôm|con mực|bạch tuộc|con ốc sên|con bướm|con ong|con kiến|con nhện|con muỗi|chuồn chuồn|con ếch|con rùa|con thỏ|con chuột|con dơi|cú mèo|đại bàng|chim cánh cụt|con công|hươu cao cổ|con lạc đà|con sứa|cá mập|cá heo|cá vàng|con nhím|gấu trúc|sư tử|
+bánh mì|bánh chưng|bánh xèo|bánh tráng trộn|bánh trung thu|bánh sinh nhật|phở bò|bún chả|bún đậu mắm tôm|cơm tấm|gỏi cuốn|chả giò|xôi gà|hủ tiếu|chè ba màu|trà sữa|trà đá|cà phê sữa đá|nước mía|nước mắm|trứng ốp la|trứng vịt lộn|lẩu|kem ốc quế|kẹo mút|bắp rang bơ|mì tôm|xúc xích|khoai tây chiên|sushi|pizza|
+sầu riêng|thanh long|măng cụt|quả chuối|quả dứa|dưa hấu|quả mít|chôm chôm|quả ớt|quả dừa|trái bơ|quả cam|quả nho|dâu tây|quả khế|bắp ngô|cà rốt|củ hành|cà chua|quả bí ngô|rau muống|nấm|
+áo dài|nón lá|dép lê|dép tổ ong|áo mưa|mũ bảo hiểm|kính râm|cà vạt|váy cưới|đôi tất|găng tay|khăn quàng cổ|áo phông|giày cao gót|đồng hồ|nhẫn cưới|vương miện|balo|cái ô|
+xe máy|xe đạp|xích lô|xe buýt|xe lửa|máy bay|trực thăng|tàu ngầm|thuyền buồm|xe tăng|xe cứu hỏa|xe cứu thương|khinh khí cầu|tên lửa|đĩa bay|xe ba gác|máy xúc|đèn giao thông|cây xăng|
+chùa Một Cột|vịnh Hạ Long|tháp Rùa|chợ Bến Thành|cầu Rồng|kim tự tháp|tháp Eiffel|tượng Nữ thần Tự do|ruộng bậc thang|chợ nổi|bãi biển|núi lửa|thác nước|sa mạc|hang động|đảo hoang|cầu vồng|sấm sét|cơn bão|lốc xoáy|mặt trăng|mặt trời|ngôi sao|người tuyết|
+bao lì xì|cây đào|cây mai|pháo hoa|đèn lồng|đèn ông sao|múa lân|ông đồ|chú Cuội|chị Hằng|ông già Noel|cây thông Noel|mâm ngũ quả|bàn thờ|đốt vàng mã|
+bác sĩ|cô giáo|công an|lính cứu hỏa|đầu bếp|phi hành gia|ca sĩ|họa sĩ|nông dân|ngư dân|thợ điện|cướp biển|ninja|phù thủy|ma cà rồng|xác sống|nàng tiên cá|siêu nhân|người nhện|robot|người ngoài hành tinh|thiên thần|hoàng tử|công chúa|
+Thánh Gióng|Tấm Cám|Thạch Sanh|Sơn Tinh Thủy Tinh|cây tre trăm đốt|cóc kiện trời|thỏ và rùa|
+đá bóng|bóng rổ|cầu lông|bơi lội|nhảy dây|kéo co|bịt mắt bắt dê|ô ăn quan|thả diều|câu cá|leo núi|trượt tuyết|đấm bốc|cờ tướng|cờ vua|rồng rắn lên mây|trốn tìm|nhảy lò cò|đu quay|cầu trượt|xích đu|
+cái chổi|cái thang|cái búa|cái kéo|cái cưa|tủ lạnh|máy giặt|nồi cơm điện|quạt máy|điều hòa|bếp ga|cái chảo|đôi đũa|cái thìa|cái bát|ấm trà|bóng đèn|nến|bật lửa|điện thoại|máy tính|tai nghe|bàn phím|máy ảnh|ti vi|micro|đàn ghi ta|đàn piano|cái trống|sáo trúc|kèn|gương|bàn chải đánh răng|cuộn giấy vệ sinh|bồn cầu|vòi sen|cái giường|cái gối|ghế sofa|cửa sổ|chìa khóa|ổ khóa|cái võng|kính hiển vi|kính lúp|nam châm|bản đồ|quyển sách|bút chì|cục tẩy|phong bì|thùng rác|bình cứu hỏa|
+ngủ gật|khóc nhè|đánh răng|chụp ảnh tự sướng|cắt tóc|tắm mưa|chạy bộ|trượt vỏ chuối|cầu hôn|đám cưới|kẹt xe|mất điện|ngập lụt|thi rớt|ngã xe|tập gym|hát karaoke|đi chợ|nấu cơm|lái xe|đau răng|cảm cúm|say rượu|mộng du|ma trơi|bom nguyên tử|kho báu|lâu đài|ngọn hải đăng|nhà sàn|nhà vệ sinh|bệnh viện|trường học|rạp chiếu phim|công viên|nghĩa trang|sân bay|siêu thị
+`
+export const WORDS = [...new Set(RAW.split('|').map((w) => w.trim()).filter(Boolean))]
